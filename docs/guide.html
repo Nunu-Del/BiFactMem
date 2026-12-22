@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Release guide · BiFactMem</title><meta name="description" content="Install, verify and run the public BiFactMem interface, with explicit budget and reproduction boundaries."><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html">BiFactMem<span class="brand-dot">.</span></a><a class="text-link" href="index.html#quickstart" style="color:var(--green)">Back to project ↗</a></div></header>
+<main class="section-width guide-page">
+  <a class="back-link" href="index.html">← Project home</a><p class="eyebrow">Research software / release guide</p><h1>Construct. Seal. Read back.</h1>
+  <p>The public interface composes the frozen BiFactMem stages without introducing new selection rules. Construction sees the historical question, its generated answer, and the source reasoning trace. A separate evaluation command loads both future questions only after memory records have been sealed.</p>
+  <h2>1. Install and verify the code</h2>
+  <p>Download the code repository and open its root directory. Python 3.11 is recommended. Core selection and CPU software checks need no model weights.</p>
+  <pre><code>python -m pip install -e .
+python -m bifactmem verify
+python -m unittest discover -s tests -v</code></pre>
+  <p>The integrity command checks the byte-preserved scientific implementation. The tests use synthetic fixtures and counters to verify software behavior; they do not generate new measured paper results.</p>
+  <h2>2. Prepare the original model</h2>
+  <p>Obtain <a href="https://huggingface.co/yiboowang/VTC-R1-Glyph">VTC-R1-Glyph</a> separately, under its applicable terms. Keep it in a local checkpoint directory. Then install the optional inference dependencies:</p>
+  <pre><code>python -m pip install -r requirements.txt</code></pre>
+  <p>The reported inference environment was Python 3.11.11, PyTorch 2.6.0+cu124, Transformers 4.57.1, CUDA 12.4, and one NVIDIA A100-PCIE-40GB GPU. Text generation uses BF16 and SDPA. Checkpoint weights are not distributed with this release.</p>
+  <h2>3. Construct a shared memory</h2>
+  <p><code>examples/source.json</code> contains a hand-written synthetic example with only an old question, its old answer, and a reasoning trace. It is a software fixture, not an experimental case.</p>
+  <pre><code>python -m bifactmem compress \
+  --source examples/source.json \
+  --model-path /path/to/VTC-R1-Glyph \
+  --budget 128 \
+  --output outputs/memory.json</code></pre>
+  <p>The optional bounded rewrite callback is enabled by default. The model is loaded if a rewrite is requested. Use <code>--no-rewrite</code> only when deliberately evaluating that different execution mode. Use <code>--verify-weights</code> to compare the complete checkpoint with the recorded hashes; this reads all five weight shards.</p>
+  <p>Supported original-reader ceilings are 128, 192 and 256. The <code>use_attribute</code> flag is fixed from the old task's relation before construction. It must not be selected using future labels or accuracy.</p>
+  <h2>4. Audit and answer both future questions</h2>
+  <p>The separately stored future questions and accepted answers are opened only after the memory file exists:</p>
+  <pre><code>python -m bifactmem readback \
+  --memories outputs/memory.json \
+  --questions examples/questions.json \
+  --model-path /path/to/VTC-R1-Glyph \
+  --output outputs/readback.json</code></pre>
+  <p>Both actual prompts are budget-checked before any readback generation. A violation stops the run. The method does not reselect or truncate memory for a particular future question. The output includes normalized strict EM, token F1, source Joint and mean added-input tokens.</p>
+  <h2>Budget accounting</h2>
+  <p>Added input is the complete prompt with the past record minus the actual no-memory prompt. It includes the old question, old answer, memory and wrapper. Empty memory takes the real no-memory path and costs zero added tokens.</p>
+  <p>Construction uses the placeholder <code>What is the requested fact?</code> and the allowance <code>B − 3</code>. Both actual future prompts must subsequently satisfy <code>0 ≤ added tokens ≤ B</code>. Complete input is limited to 8,192 tokens, and future answers to 64 generated tokens.</p>
+  <h2>Interpreting the published measurements</h2>
+  <ul><li>The tasks are derived two-branch factual-readback questions, not the original benchmark QA tasks.</li><li>The 2Wiki development and HotpotQA populations were inspected during construction.</li><li>The later 2Wiki population excludes historical source IDs and normalized fact edges while allowing context reuse.</li><li>Cross-reader transfer reuses original VTC-built B128 memories. A new native 128-token cap is not enforced.</li><li>Some external baselines use audited historical predictions. An aggregate CSV is not evidence of a newly executed GPU run.</li></ul>
+  <p>Download the <a href="data/development.csv">development</a>, <a href="data/independent.csv">new 2Wiki</a>, <a href="data/ablation.csv">ablation</a>, and <a href="data/reader_transfer.csv">reader-transfer</a> summaries.</p>
+  <h2>Release scope and terms</h2>
+  <p>The release includes code, configuration identities, synthetic software examples and cohort-level summaries. Manuscript PDFs, full benchmark populations, raw-response archives and model weights are not included. Full historical reproduction additionally requires the original source populations and model/runtime identities described in the repository.</p>
+  <p>The existing <a href="LICENSE.txt">NTUITIVE non-commercial license</a> is preserved. VTC-R1 code, model checkpoints and dependencies retain their respective applicable terms. See the repository's third-party notices for attribution.</p>
+</main>
+<footer class="site-footer"><div class="section-width footer-inner"><a class="brand" href="index.html">BiFactMem<span class="brand-dot">.</span></a><div class="footer-links"><a href="index.html">Project home</a><a href="LICENSE.txt">License</a><a href="https://github.com/w-yibo/VTC-R1">VTC-R1 ↗</a></div></div></footer>
+</body></html>

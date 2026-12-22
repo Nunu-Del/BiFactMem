@@ -1,0 +1,7 @@
+# Optional real VTC inference environment; core selection and CPU checks are stdlib-only.
+# Use an appropriate CUDA build of torch for the target machine.
+torch==2.6.0
+transformers==4.57.1
+accelerate>=0.26
+Pillow>=10
+numpy>=1.24

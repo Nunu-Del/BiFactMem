@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bifactmem"
+version = "0.1.0"
+description = "Frozen source-grounded factual memory construction under complete-reader-input budgets"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.optional-dependencies]
+inference = ["torch==2.6.0", "transformers==4.57.1", "accelerate>=0.26", "Pillow>=10", "numpy>=1.24"]
+
+[project.scripts]
+bifactmem = "bifactmem.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["bifactmem*", "experiments*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+bifactmem = ["resources/*.json"]

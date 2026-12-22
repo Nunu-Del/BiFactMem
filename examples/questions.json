@@ -1,0 +1,17 @@
+[
+  {
+    "source_id": "synthetic-film-example",
+    "questions": [
+      {
+        "id": "A",
+        "question": "What is the publication date of Amber Harbor?",
+        "answers": ["1953"]
+      },
+      {
+        "id": "B",
+        "question": "What is the publication date of Cedar Valley?",
+        "answers": ["1943"]
+      }
+    ]
+  }
+]

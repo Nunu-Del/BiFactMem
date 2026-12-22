@@ -1,0 +1,15 @@
+{
+  "budget": 128,
+  "budgets": [
+    128,
+    192,
+    256
+  ],
+  "placeholder_question": "What is the requested fact?",
+  "placeholder_reserve": 3,
+  "max_input_tokens": 8192,
+  "max_rewrite_new_tokens": 128,
+  "max_readback_new_tokens": 64,
+  "method_condition": "v22_combined",
+  "algorithm_version": "v22_joint_precision_evidence_budget_v1"
+}

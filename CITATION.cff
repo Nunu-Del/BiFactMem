@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying BiFactMem paper when its public metadata is available. This file identifies the software release."
+type: software
+title: "BiFactMem: Budget-Constrained Chain-of-Thought Compression for Future Factual Question Answering"
+authors:
+  - name: "BiFactMem project contributors"
+version: 0.1.0
+date-released: 2026-12-22
+repository-code: "https://github.com/Nunu-Del/BiFactMem"

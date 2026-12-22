@@ -1,0 +1,8 @@
+{
+  "id": "synthetic-film-example",
+  "old_question": "Which film was released more recently, Amber Harbor or Cedar Valley?",
+  "old_answer": "Amber Harbor",
+  "reasoning": "Paragraph [1] states that Amber Harbor is a 1953 comedy film. Paragraph [2] states that Cedar Valley was released in 1943. The publication date for Amber Harbor is 1953. The publication date for Cedar Valley is 1943. Comparing the two release years, 1953 is later than 1943. Therefore, Amber Harbor was released more recently.",
+  "use_attribute": false,
+  "fixture_note": "Hand-written synthetic software fixture; these movie names and facts are not reported experimental records."
+}

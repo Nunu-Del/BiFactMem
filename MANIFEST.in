@@ -1,0 +1,5 @@
+include LICENSE README.md THIRD_PARTY_NOTICES.md
+recursive-include bifactmem/resources *.json
+recursive-include configs *.json
+recursive-include provenance *.json
+recursive-include examples *.json

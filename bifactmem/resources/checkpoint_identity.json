@@ -1,0 +1,30 @@
+{
+  "model_id": "yiboowang/VTC-R1-Glyph",
+  "processor_hashes": {
+    "config.json": "2b788e8e5394deaf36222fc38272eb120e6d694f4a8fee7de763897cef675df6",
+    "generation_config.json": "b05d6117c1fd3c7ebddf1106d70016afac872ac3ce0da59815bef14b037e5402",
+    "preprocessor_config.json": "e4c0188c9ed01203e81c24d1d009325ff2e8331f19b6ef890147092a47ebae0a",
+    "tokenizer.json": "eecde1f225a86abef606164ceeb446737e592c4e7a40afe5cbf3ce8328e3df99",
+    "tokenizer_config.json": "6ec947d6d219de0be4acfd6cda360f44d306414178a72326970291375b5235e1",
+    "special_tokens_map.json": "a1f202292e2c1c77c53af2985afdd2874ebfd4bcf5cfa274a17a040e15b236bc",
+    "chat_template.jinja": "999121db064241176a762275d08f382b79cc8e59c1ed956a1cc19242a1225394",
+    "model.safetensors.index.json": "136a9fe19210d5a627b681ca12b71ac8a85900204144e058e8fad97bcbad439f"
+  },
+  "weight_sha256": {
+    "model-00001-of-00005.safetensors": "2c3c93a42ab7a9ec58dbf9056d0a6959b049d10ee6eb62a2c8a809c106fd7d06",
+    "model-00002-of-00005.safetensors": "a19836b9b52ed640b736bbc5a58ce4af6bc13d8957ba688135017d97b3f91cc0",
+    "model-00003-of-00005.safetensors": "80da7e8d2a64e54fd941f9420130c4c57618a2837a8f8658e5db1b370e719e27",
+    "model-00004-of-00005.safetensors": "9df34a9d49b8a726fc8821048831249c5c41f122f4a7f7dcdcce952296c25376",
+    "model-00005-of-00005.safetensors": "0ec41bffdb8d8639b6e503dd122be3b44dd449e7da0678b4ea9b844a2ddea18f"
+  },
+  "reported_runtime": {
+    "python": "3.11.11",
+    "torch": "2.6.0+cu124",
+    "transformers": "4.57.1",
+    "cuda": "12.4",
+    "gpu": "NVIDIA A100-PCIE-40GB"
+  },
+  "max_input_tokens": 8192,
+  "rewrite_max_new_tokens": 128,
+  "readback_max_new_tokens": 64
+}
