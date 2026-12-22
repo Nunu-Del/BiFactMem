@@ -58,6 +58,23 @@
     $('#transfer-note').textContent = ours ? `${ours.reader} · 1,108 shared sources · BiFactMem exceeds 128 native added tokens on ${count(ours.over_128_questions)} of 2,216 question prompts.` : '';
   }
 
+  function renderExperiment(id) {
+    const figures = data.figures || [];
+    const index = figures.findIndex(figure => figure.id === id);
+    if (index < 0) return;
+    const figure = figures[index];
+    const image = $('#experiment-image');
+    image.src = figure.src; image.alt = figure.alt;
+    $('#experiment-active-title').textContent = figure.title;
+    $('#experiment-caption').textContent = figure.caption;
+    $('#experiment-index').textContent = `Experiment ${String(index + 1).padStart(2, '0')} / ${String(figures.length).padStart(2, '0')}`;
+    $('#experiment-svg').href = figure.src; $('#experiment-png').href = figure.png;
+    $('#experiment-zoom').dataset.zoom = figure.src;
+    $('#experiment-full-size').dataset.zoom = figure.src;
+    for (const button of $$('[data-experiment]')) button.setAttribute('aria-pressed', String(button.dataset.experiment === id));
+    announce(`Experimental figure: ${figure.title}.`);
+  }
+
   function applyRepository(url) {
     if (!url) return;
     let parsed;
@@ -95,8 +112,9 @@
   dataPromise.then(value => {
     data = value; applyRepository(data.repository_url);
     if (Array.isArray(data.authors) && data.authors.length) { $('#author-line').textContent = data.authors.join(' · '); $('#author-line').hidden = false; }
-    renderResults(); renderTransfer();
+    renderResults(); renderTransfer(); renderExperiment('budget');
     for (const button of $$('[data-dataset]')) button.addEventListener('click', () => {dataset = button.dataset.dataset; renderResults();});
     $('#budget-select').addEventListener('change', renderResults); $('#reader-select').addEventListener('change', renderTransfer);
+    for (const button of $$('[data-experiment]')) button.addEventListener('click', () => renderExperiment(button.dataset.experiment));
   }).catch(() => { $('#cohort-description').textContent = 'The interactive dataset could not load. Use the CSV downloads, or serve this directory with a local HTTP server.'; $('#results-body').replaceChildren(); });
 })();

@@ -50,8 +50,29 @@ def main():
     provenance = json.loads((ROOT / 'provenance/source_manifest.json').read_text('utf-8'))
     for name, expected in provenance['aggregate_sources'].items():
         assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == expected, ('Audited CSV source differs', name)
+    figures = data.get('figures', [])
+    assert len(figures) == 5 and len({f['id'] for f in figures}) == 5
+    for figure in figures:
+        for key in ('src', 'png'):
+            asset = (SITE / figure[key]).resolve()
+            assert asset.is_relative_to(SITE.resolve()) and asset.is_file(), ('Missing experimental figure', figure['id'], key)
+        assert figure['src'].endswith('.svg') and figure['png'].endswith('.png')
+        assert figure['caption'].strip() and figure['alt'].strip()
+    figure_manifest = json.loads((ROOT / 'provenance/experiment_figures.json').read_text('utf-8'))
+    for entry in figure_manifest['figures']:
+        for name, expected in entry['files'].items():
+            assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == expected, ('Figure content differs', name)
+    ablation = json.loads((ROOT / 'provenance/ablation_plot.json').read_text('utf-8'))
+    assert ablation['source_sha256'] == hashlib.sha256((ROOT / ablation['source']).read_bytes()).hexdigest()
+    with (ROOT / ablation['source']).open(encoding='utf-8-sig', newline='') as f:
+        cells = {(r['method'], int(r['budget'])): r for r in csv.DictReader(f)}
+    assert len(ablation['points']) == 27
+    for point in ablation['points']:
+        expected = float(cells[point['method'], point['budget']][point['metric']])
+        if point['metric'] in ('strict_em', 'both_correct_rate'): expected *= 100
+        assert abs(expected - point['display_value']) < 1e-9, ('Plotted ablation value differs', point)
     assert not list(SITE.rglob('*.pdf'))
-    print(f'Validated {len(pages)} pages, local assets/anchors, all CSV copies and {sum(len(data[k]) for k in ("development","independent","transfer"))} measured rows.')
+    print(f'Validated {len(pages)} pages, {len(figures)} experimental figures, all 27 ablation plot values, all CSV copies and {sum(len(data[k]) for k in ("development","independent","transfer"))} measured rows.')
 
 
 if __name__ == '__main__': main()

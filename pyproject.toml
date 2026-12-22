@@ -13,6 +13,7 @@ dependencies = []
 
 [project.optional-dependencies]
 inference = ["torch==2.6.0", "transformers==4.57.1", "accelerate>=0.26", "Pillow>=10", "numpy>=1.24"]
+figures = ["matplotlib==3.10.0"]
 
 [project.scripts]
 bifactmem = "bifactmem.__main__:main"

@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#173e3a">
   <title>BiFactMem · Factual memory for future questions</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css">
-  <script src="data/site-data.js" defer></script>
-  <script src="assets/site.js" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=figures-20261222">
+  <script src="data/site-data.js?v=figures-20261222" defer></script>
+  <script src="assets/site.js?v=figures-20261222" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -18,7 +18,7 @@
       <a class="brand" href="#" aria-label="BiFactMem home"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 5v20h18V5M6 15h18M15 5v20"/></svg>BiFactMem<span class="brand-dot">.</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button>
       <nav id="navigation" aria-label="Main navigation">
-        <a href="#method">Method</a><a href="#results">Results</a><a href="#example">Example</a><a href="#quickstart">Reproduce</a>
+        <a href="#method">Method</a><a href="#results">Results</a><a href="#experiment-figures">Figures</a><a href="#example">Example</a><a href="#quickstart">Reproduce</a>
         <a class="repo-link" data-repository href="#quickstart">Use the code <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -72,6 +72,23 @@
       <p class="transfer-protocol">All memories were constructed under the original VTC B128 setting and reused verbatim. <strong>No new native 128-token ceiling is imposed on the transfer readers.</strong></p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Frozen-memory reader transfer results"><table><caption class="sr-only">Frozen-memory readback under the selected reader</caption><thead><tr><th scope="col">Method</th><th scope="col">EM <span>(%)</span></th><th scope="col">F1 <span>(%)</span></th><th scope="col">Joint <span>(%)</span></th><th scope="col">Native added tokens</th></tr></thead><tbody id="transfer-body"></tbody></table></div>
       <div class="table-intro"><p id="transfer-note"></p><a class="download-link" href="data/reader_transfer.csv" download>Transfer CSV ↓</a></div>
+
+      <section class="experiment-gallery" id="experiment-figures" aria-labelledby="experiment-title">
+        <div class="experiment-heading"><div><p class="eyebrow">Experimental figures</p><h3 id="experiment-title">Trends, trade-offs and component effects.</h3></div><p>Choose a figure to inspect the reported measurements. Each view includes its population and budget protocol.</p></div>
+        <div class="experiment-tabs" id="experiment-tabs" role="group" aria-label="Choose an experimental figure">
+          <button type="button" data-experiment="budget" aria-pressed="true">Budget scaling</button>
+          <button type="button" data-experiment="ablation" aria-pressed="false">Component ablation</button>
+          <button type="button" data-experiment="pareto" aria-pressed="false">Quality vs. cost</button>
+          <button type="button" data-experiment="hotpotqa" aria-pressed="false">HotpotQA</button>
+          <button type="button" data-experiment="transfer" aria-pressed="false">Reader transfer</button>
+        </div>
+        <figure class="wide-figure experiment-frame">
+          <div class="experiment-toolbar"><h4 id="experiment-active-title">Quality and cost across three ceilings</h4><div class="experiment-downloads"><a id="experiment-svg" href="assets/experiments/budget-scaling.svg" download>SVG ↓</a><a id="experiment-png" href="assets/experiments/budget-scaling.png" download>PNG ↓</a></div></div>
+          <button type="button" class="image-button" id="experiment-zoom" data-zoom="assets/experiments/budget-scaling.svg" aria-label="Enlarge the selected experimental figure"><img id="experiment-image" class="experiment-image" src="assets/experiments/budget-scaling.svg" alt="Quality and complete-input cost of five methods on 2Wiki development across three token ceilings" loading="lazy"></button>
+          <figcaption><span id="experiment-index">Experiment 01 / 05</span><p id="experiment-caption">2Wiki development: 1,108 sources and 2,216 future questions. Five methods are evaluated at B = 128, 192 and 256; added tokens measure complete-reader-input increments.</p><button class="text-button" id="experiment-full-size" type="button" data-zoom="assets/experiments/budget-scaling.svg">View full size ↗</button></figcaption>
+        </figure>
+        <p class="table-note">These figures summarize existing measurements. No additional model inference was performed to create this gallery. Vector SVG and high-resolution PNG files are available for every view.</p>
+      </section>
     </div></section>
 
     <section class="section-width content-section" id="example" aria-labelledby="example-title">

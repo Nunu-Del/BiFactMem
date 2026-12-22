@@ -1,0 +1,58 @@
+{
+  "generated_date": "2026-12-22",
+  "new_inference_performed": false,
+  "figure_count": 5,
+  "figures": [
+    {
+      "id": "budget",
+      "source_asset_prefix": "metrics/2wiki_main/en/07_external_budget_response",
+      "copied_source_assets_byte_identical": true,
+      "files": {
+        "docs/assets/experiments/budget-scaling.svg": "5dbd7856078761f9a69916a68fd9954ae7afd600f4a54f40be36e015371cf7b2",
+        "docs/assets/experiments/budget-scaling.png": "f043d81a7c328ecf0004a3859722011e2ee187cbeedcce9333be66f017a6e0d7"
+      },
+      "source_csv": null
+    },
+    {
+      "id": "ablation",
+      "source_asset_prefix": null,
+      "copied_source_assets_byte_identical": false,
+      "files": {
+        "docs/assets/experiments/ablation.svg": "c691093d7b5ce9eb44fe02867269a6491694ddf01f25c8dd394d97ecd83f9744",
+        "docs/assets/experiments/ablation.png": "4c62de7c53589d0dc849d987ae5357b9c0e4591b9da0da63e5b77cf73fa52376"
+      },
+      "source_csv": "results/ablation.csv"
+    },
+    {
+      "id": "pareto",
+      "source_asset_prefix": "metrics/2wiki_main/en/09_pareto_quality_cost_scatter",
+      "copied_source_assets_byte_identical": true,
+      "files": {
+        "docs/assets/experiments/quality-cost.svg": "bdc1bad2f0115b73efdb078fe1f9e5aa1af04cb12357e11dc3f6e0c0a64e7d32",
+        "docs/assets/experiments/quality-cost.png": "bdc4ea7befb33514afba65bba1b0082ca307a238d2e84a70d5d9e2ce75440215"
+      },
+      "source_csv": null
+    },
+    {
+      "id": "hotpotqa",
+      "source_asset_prefix": "hotpotqa_generalization_landscape_en",
+      "copied_source_assets_byte_identical": true,
+      "files": {
+        "docs/assets/experiments/hotpotqa.svg": "6140d266b5d9e50eccaebfca328bc4e883b9c476857e831087f18b83f41100e9",
+        "docs/assets/experiments/hotpotqa.png": "70f6105c7ea95d0b6237d52333d641b3e3e737f6934d656fe759fa3557af3f86"
+      },
+      "source_csv": null
+    },
+    {
+      "id": "transfer",
+      "source_asset_prefix": "supplementary/reader_transfer/en/S4_reader_transfer_overview",
+      "copied_source_assets_byte_identical": true,
+      "files": {
+        "docs/assets/experiments/reader-transfer.svg": "70b5d2350f53ddd5f7a26c7445fb9cacac444e410b2bb74df2755f5ae0155639",
+        "docs/assets/experiments/reader-transfer.png": "aeb5542ef80f59fb7f5d19aa90e33202997a6cf62dda4811e855c94948e9673b"
+      },
+      "source_csv": null
+    }
+  ],
+  "ablation_data_sha256": "eea401e668544c2279a0069f3f2c53c7381ac2118e262e5a9c8eaca20a6c99ed"
+}

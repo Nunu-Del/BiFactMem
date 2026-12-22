@@ -2,6 +2,8 @@
 
 **Budget-Constrained Chain-of-Thought Compression for Future Factual Question Answering**
 
+[Project website](https://nunu-del.github.io/BiFactMem/) · [Experimental figure gallery](https://nunu-del.github.io/BiFactMem/#experiment-figures)
+
 BiFactMem constructs one reusable textual memory from a completed comparison question, its model-generated answer, and the source reasoning trace. The same sealed memory supports two subsequent factual questions, one per subject. Concrete future questions, their labels, and prediction scores are excluded from construction.
 
 The method combines subject-bound core selection, source-supported value-precision anchors, and compatible evidence selection under a **complete-reader-input** budget. The scientific selector is frozen as `v22_joint_precision_evidence_budget_v1` (`v22_combined`, 2026-11-25).
@@ -93,6 +95,48 @@ These are derived two-branch factual-readback tasks, not the original benchmarks
 Cross-reader results reuse VTC-built B128 memories verbatim. Target-reader token counts are measured natively; **a new native B128 ceiling is not enforced**. Those results are available separately in `results/reader_transfer.csv`.
 
 All three budgets and the complete published method comparisons are available in the CSV summaries. See [reproducibility notes](REPRODUCIBILITY.md) for the boundaries of this release.
+
+## Experimental figures
+
+The [interactive figure gallery](https://nunu-del.github.io/BiFactMem/#experiment-figures) contains five views, each with full-size SVG and PNG downloads. All figures summarize existing measurements; no additional model inference was run for these visualizations.
+
+### Budget scaling on 2Wiki development
+
+![Quality and complete-input cost of five methods across three token ceilings](docs/assets/experiments/budget-scaling.svg)
+
+1,108 sources and 2,216 derived future questions, evaluated at B = 128, 192 and 256. The four panels report strict EM, F1, Joint and mean added-input tokens.
+
+### Component ablation
+
+![Strict EM, Joint and mean input cost for the full method and two component removals](docs/assets/experiments/ablation.svg)
+
+The three configurations match the main ablation comparison: full BiFactMem, w/o source precision and w/o auxiliary evidence. Removal can affect subsequent selection and realized cost; the auxiliary-evidence effect depends on the budget. The plot uses nine rows from [the audited ablation CSV](results/ablation.csv).
+
+### Frozen-memory reader transfer
+
+![EM, Joint, paired gains and native input cost under the original and two transfer readers](docs/assets/experiments/reader-transfer.svg)
+
+The original VTC B128 memories are reused verbatim on 1,108 sources. Target-reader costs use native tokenizers; a new native B128 ceiling is not imposed. Intervals are pointwise source-cluster 95% intervals.
+
+<details>
+<summary>More figures: empirical quality–cost fronts and HotpotQA</summary>
+
+![Empirical EM and Joint versus mean input cost on 2Wiki development](docs/assets/experiments/quality-cost.svg)
+
+Pareto membership describes measured operating points and is not a significance test or a claim of practical optimality.
+
+![HotpotQA strict EM versus input cost and token savings relative to LLMLingua-2](docs/assets/experiments/hotpotqa.svg)
+
+HotpotQA uses 1,090 sources and 2,180 derived questions. The left EM axis is broken, with different scales in its two segments. BiFactMem's lower input cost is accompanied by a modest EM reduction relative to LLMLingua-2.
+
+</details>
+
+The four existing exports are preserved byte for byte. [Figure provenance](provenance/experiment_figures.json) records their identities; [ablation plot provenance](provenance/ablation_plot.json) records all 27 plotted values. To regenerate the ablation figure:
+
+```bash
+python -m pip install -e ".[figures]"
+python scripts/plot_ablation.py
+```
 
 ## Website
 

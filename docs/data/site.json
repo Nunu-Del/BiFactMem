@@ -1104,5 +1104,52 @@
     }
   ],
   "freeze_date": "2026-11-25",
-  "method_version": "v22_joint_precision_evidence_budget_v1"
+  "method_version": "v22_joint_precision_evidence_budget_v1",
+  "figures": [
+    {
+      "id": "budget",
+      "tab": "Budget scaling",
+      "title": "Quality and cost across three ceilings",
+      "alt": "Four panels show strict EM, token F1, source Joint and mean added tokens for five methods at ceilings 128, 192 and 256.",
+      "caption": "2Wiki development: 1,108 sources and 2,216 future questions. Five constrained methods are evaluated at B = 128, 192 and 256. Added tokens measure complete-reader-input increments; lines connect only the tested ceilings.",
+      "src": "assets/experiments/budget-scaling.svg",
+      "png": "assets/experiments/budget-scaling.png"
+    },
+    {
+      "id": "ablation",
+      "tab": "Component ablation",
+      "title": "How precision and evidence affect readback",
+      "alt": "Three panels compare BiFactMem, removal of source precision, and removal of auxiliary evidence for strict EM, Joint and mean added-input cost.",
+      "caption": "2Wiki development: 1,108 sources and 2,216 questions. The three configurations are full BiFactMem, w/o source precision and w/o auxiliary evidence. Component removal can change subsequent selection and realized cost; effects are budget dependent. This plot is rendered from the audited ablation CSV, with no new model inference.",
+      "src": "assets/experiments/ablation.svg",
+      "png": "assets/experiments/ablation.png"
+    },
+    {
+      "id": "pareto",
+      "tab": "Quality vs. cost",
+      "title": "Measured quality–cost operating points",
+      "alt": "Strict EM and Joint are plotted against mean added tokens, with empirical within-budget and cross-budget non-dominated operating points.",
+      "caption": "2Wiki development: 1,108 sources and 2,216 questions across the three ceilings. Marker shapes identify token ceilings. Empirical Pareto membership is descriptive; it is not a significance test or a claim of practical optimality.",
+      "src": "assets/experiments/quality-cost.svg",
+      "png": "assets/experiments/quality-cost.png"
+    },
+    {
+      "id": "hotpotqa",
+      "tab": "HotpotQA",
+      "title": "A different accuracy–input-cost trade-off",
+      "alt": "The HotpotQA landscape compares strict EM and added input, alongside BiFactMem token savings and EM differences relative to LLMLingua-2.",
+      "caption": "Inspected HotpotQA population: 1,090 sources and 2,180 questions. BiFactMem uses fewer mean added tokens while LLMLingua-2 retains a modest EM advantage. The left EM axis is broken and its two segments use different scales, so distances across the break are not comparable.",
+      "src": "assets/experiments/hotpotqa.svg",
+      "png": "assets/experiments/hotpotqa.png"
+    },
+    {
+      "id": "transfer",
+      "tab": "Reader transfer",
+      "title": "Reuse the same frozen memory with new readers",
+      "alt": "Four panels compare EM, Joint, paired gains over LLMLingua-2 and native input cost under VTC-R1, Qwen2.5 and Mistral.",
+      "caption": "The same 1,108 2Wiki sources and their VTC-built B128 memories are reused verbatim. Qwen2.5 and Mistral costs use their native tokenizers; a new native 128-token ceiling is not enforced. Paired intervals are pointwise source-cluster 95% intervals.",
+      "src": "assets/experiments/reader-transfer.svg",
+      "png": "assets/experiments/reader-transfer.png"
+    }
+  ]
 }
