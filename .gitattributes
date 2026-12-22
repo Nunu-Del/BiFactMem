@@ -8,6 +8,7 @@
 # Scientific file digests include original line endings.
 experiments/** -text
 *.csv -text
+*.svg -text
 LICENSE -text
 docs/LICENSE.txt -text
 *.png binary
