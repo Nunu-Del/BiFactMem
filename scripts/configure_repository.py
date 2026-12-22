@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def sync_site_data():
     data = json.loads((ROOT / 'docs/data/site.json').read_text('utf-8'))
     payload = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
-    (ROOT / 'docs/data/site-data.js').write_text('window.BIFACTMEM_DATA = ' + payload + ';\n', encoding='utf-8')
+    (ROOT / 'docs/data/site-data.js').write_text('window.BIFACTMEM_DATA = ' + payload + ';\n', encoding='utf-8', newline='\n')
 
 
 def configure(url):
@@ -21,10 +21,10 @@ def configure(url):
     url = 'https://github.com' + p.path.rstrip('/')
     data_path = ROOT / 'docs/data/site.json'
     data = json.loads(data_path.read_text('utf-8')); data['repository_url'] = url
-    data_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    data_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     citation = ROOT / 'CITATION.cff'
     text = re.sub(r'(?m)^repository-code:.*\n?', '', citation.read_text('utf-8'))
-    citation.write_text(text.rstrip() + '\nrepository-code: "' + url + '"\n', encoding='utf-8')
+    citation.write_text(text.rstrip() + '\nrepository-code: "' + url + '"\n', encoding='utf-8', newline='\n')
     sync_site_data()
     print('Configured public repository:', url)
 
